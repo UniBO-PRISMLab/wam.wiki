@@ -1,8 +1,14 @@
 # WAM tutorial
-Install the WAM package as described in the README.md; after that, you are ready to create your first WoT application! This tutorial will follow the same  and the code presented [here](https://docs.google.com/presentation/d/1svxKEwCVoI_b1uyw_1zDOinkcCazz5Xzb5I4g2dpRUQ/edit#slide=id.g71736477d6_2_11) by [@egekorkan](https://github.com/egekorkan). 
+Install the WAM package as described in the README.md; after that, you are ready to create your first WoT application! This tutorial will follow same steps and code presented [here](https://docs.google.com/presentation/d/1svxKEwCVoI_b1uyw_1zDOinkcCazz5Xzb5I4g2dpRUQ/edit#slide=id.g71736477d6_2_11) by [@egekorkan](https://github.com/egekorkan). 
 
 ## Application
-We are going to build an simple thing application script that expose one single Web Thing. The Thing will represent a thermostat that can be programmed and read the current temperature. But first we need to create your first wam project. 
+We are going to build an simple thing application script that expose one single Web Thing. The Thing will represent a thermostat that has the following affordance: 
+- a property called temperature which returns the current temperature
+- an action to increment the target temperature
+- an action to decrement the target temperature
+- an event that fires whine the temperature surpass 45 C°
+
+Before to jump straight to the code we need first to create your very first WAM project. 
 
 ## Initialize the project
 ```
@@ -17,16 +23,8 @@ Aswer all of them and you should get the following message:
 
 ![choices](./imgs/installation.png)
 
-Follow the instructions and wait util npm installed all the dependencies.
 
-Now create another project in `yourWorkspace` folder:
-```
-cd ..
-wam init ./wotTutorialClient
-```
-follow the instruction as above and you should have your client project ready.
-
-Done 🎉 your projects are ready and now you can develop your application.
+Done 🎉 your project is ready and now you can develop your application.
 
 ## Developing your application
 **Disclaimer 1:** The following steps consider that you are using VSCode as editor for your WoT application. Some statements might be valid also for other IDEs or editors, but it is encouraged to use VSCode to follow this tutorial
@@ -50,7 +48,7 @@ class Thermostat {
             var curTemp = this.getTemperature();
             console.log("current temperature is ", curTemp)
             thing.writeProperty("temperature", curTemp)
-            if (curTemp > 5) {
+            if (curTemp > 45) {
                 thing.emitEvent("overheat")
             }
         }, 5000);
