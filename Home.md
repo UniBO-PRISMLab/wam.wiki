@@ -37,7 +37,7 @@ cd ../wotTutorialThermostat
 code .
 ```
 This will open VScode in your project folder. We are going to split the application in three separate files, just to show the bundling capabilities of WAM. Create a file called thermostat.js inside the src folder and paste the following code:
-```
+```js
 
 class Thermostat {
 
@@ -93,7 +93,7 @@ module.exports = Thermostat
 The code above will setup all the hooks for thing proprieties, action events. it is a convenient way to have all your Thing Application logic in one file. 
 
 Then create a file called td.js. We will write the skeleton of the thing description here. Copy and paste the following code:
-```
+```js
 module.exports = {
     title: "TemperatureController",
     description: "A Thing to control the temperature of the room and also get alerts in too high temperatures",
@@ -133,7 +133,7 @@ module.exports = {
 ```
 
 Now we are going to write the main file, where the thing gets created and exposed to possible clients. You should have already a file called thing.js in your src folder; go there and copy the following code:
-```
+```js
 const Thermostat = require("./thermostat")
 const TDbase = require("./td")
 
