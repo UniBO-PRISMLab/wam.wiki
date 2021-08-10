@@ -2,11 +2,11 @@
 Install the WAM package as described in the README.md; after that, you are ready to create your first WoT application! This tutorial will follow same steps and code presented [here](https://docs.google.com/presentation/d/1svxKEwCVoI_b1uyw_1zDOinkcCazz5Xzb5I4g2dpRUQ/edit#slide=id.g71736477d6_2_11) by [@egekorkan](https://github.com/egekorkan). 
 
 ## Application
-We are going to build an simple thing application script that expose one single Web Thing. The Thing will represent a thermostat that has the following affordance: 
+We are going to build a simple thing application script that exposes one single Web Thing. The Thing will represent a thermostat that has the following affordance: 
 - a property called temperature which returns the current temperature
 - an action to increment the target temperature
 - an action to decrement the target temperature
-- an event that fires whine the temperature surpass 45 C°
+- an event that fires when the temperature surpasses 45 C°
 
 Before to jump straight to the code we need first to create your very first WAM project. 
 
@@ -19,7 +19,7 @@ After that command, WAM will ask you some questions to better configure your dev
 
 ![choices](./imgs/choices.png)
 
-Aswer all of them and you should get the following message:
+Answer all of them and you should get the following message:
 
 ![choices](./imgs/installation.png)
 
@@ -155,7 +155,7 @@ To start your application you have simply to run the next commands in you prefer
 npm run build
 npm start
 ```
-The former command will concact all your files and create a bundle file in you dist directory. The latter will run your bundle file in the default servient. 
+The former command will concatenate all your files and create a bundle file in you dist directory. The latter will run your bundle file in the default servient. 
 
 Congrats!🎉you have created your first WoT thing using WAM. 
 
