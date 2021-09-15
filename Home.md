@@ -27,16 +27,19 @@ Answer all of them and you should get the following message:
 Done 🎉 your project is ready and now you can develop your application.
 
 ## Developing your application
-**Disclaimer 1:** The following steps consider that you are using VSCode as editor for your WoT application. Some statements might be valid also for other IDEs or editors, but it is encouraged to use VSCode to follow this tutorial
+**Disclaimer:** The following steps consider that you are using VSCode as editor for your WoT application. Some statements might be valid also for other IDEs or editors, but it is encouraged to use VSCode to follow this tutorial
 
-**Disclaimer 2:** In this tutorial we are going to use Javascript as coding language. However, WAM supports also Typescript based projects without any additional configuration. 
 
 First let's develop our 'backend' side of the application: the logic that will emulate the thermostat behavior. 
 ```
 cd ../wotTutorialThermostat
 code .
 ```
-This will open VScode in your project folder. We are going to split the application in three separate files, just to show the bundling capabilities of WAM. Create a file called thermostat.js inside the src folder and paste the following code:
+This will open VScode in your project folder. We are going to split the application into three separate files, just to show the bundling capabilities of WAM.
+
+
+Create a file called thermostat.js (or thermostat.ts) inside the src folder and paste the following code:
+#### Using Javascript
 ```js
 
 class Thermostat {
@@ -90,9 +93,63 @@ class Thermostat {
 
 module.exports = Thermostat
 ```
+#### Using Typescript
+```js
+import { ExposedThing } from "@node-wot/core";
+
+export class Thermostat {
+    thing: ExposedThing; 
+    constructor(thing){
+        
+        this.thing = thing
+        setInterval(() => {
+            var curTemp = this.getTemperature();
+            console.log("current temperature is ", curTemp)
+            thing.writeProperty("temperature", curTemp)
+            if (curTemp > 45) {
+                thing.emitEvent("overheat")
+            }
+        }, 5000);
+        
+        // init property values
+        thing.writeProperty("temperature", this.getTemperature());
+        
+        thing.setPropertyReadHandler("temperature", async () => {
+            return this.getTemperature();
+        });
+        
+        // set action handlers
+        thing.setActionHandler("increment", async (value, options) => {
+            this.changeTemperature(this.getTemperature() + value)
+        });
+        
+        thing.setActionHandler("decrement", async (value, options) => {
+            this.changeTemperature(this.getTemperature() - value)
+        });
+    }
+
+    getTemperature() {
+        // normally, you would call the temperature sensor's function to read the actual temperature value
+        // return new Promise((resolve, reject) => {
+        return Math.random() * Math.floor(50);
+        // resolve(5); //uncomment to test incrementing etc.
+        //  });
+    }
+
+    changeTemperature(newValue) {
+        // normally, you would do physical action to change the temperature
+        //do nothing
+        this.thing.writeProperty("temperature", newValue);
+        return;
+    }
+}
+```
+
 The code above will setup all the hooks for thing proprieties, action events. it is a convenient way to have all your Thing Application logic in one file. 
 
-Then create a file called td.js. We will write the skeleton of the thing description here. Copy and paste the following code:
+Then create a file called td.js (or td.ts). We will write the skeleton of the thing description here. Copy and paste the following code:
+
+#### Using javascript
 ```js
 module.exports = {
     title: "TemperatureController",
@@ -132,7 +189,52 @@ module.exports = {
 }
 ```
 
-Now we are going to write the main file, where the thing gets created and exposed to possible clients. You should have already a file called thing.js in your src folder; go there and copy the following code:
+#### Using Typescript
+```js
+const TDbase = {
+    title: "TemperatureController",
+    description: "A Thing to control the temperature of the room and also get alerts in too high temperatures",
+    properties: {
+        temperature: {
+            type: "integer",
+            description: "Current temperature value",
+            observable: true,
+            readOnly: true,
+            unit: "Celsius"
+        }
+    },
+    actions: {
+        increment: {
+            description: "Incrementing the temperature of the room with 0 to 5 increments",
+            input: {
+                type: "integer",
+                minimum: 0,
+                maximum: 5
+            }
+        },
+        decrement: {
+            description: "Decrementing the temperature of the room with 0 to 5 increments",
+            input: {
+                type: "integer",
+                minimum: 0,
+                maximum: 5
+            }
+        }
+    },
+    events: {
+        overheat: {
+            description: "Alert sent when the room temperature is too high"
+        }
+    }
+}
+
+export default TDbase;
+```
+
+Now we are going to write the main file, where the thing gets created and exposed to possible clients. You should have already a file called thing.js (or thing.ts) in your src folder; go there and copy the following code:
+
+#### Using javascript
+
 ```js
 const Thermostat = require("./thermostat")
 const TDbase = require("./td")
@@ -145,6 +247,26 @@ WoT.produce(TDbase)
     thing.expose()
 });
 ```
+#### Using Typescript
+```js
+import { Thermostat } from "./thermostat";
+import TDbase from "./td";
+
+(async () => {
+    try {
+
+        const thing = await WoT.produce(TDbase)
+        console.log("Produced " + thing.getThingDescription().title);
+        const logic = new Thermostat(thing)
+        thing.expose()
+    } catch (err) {
+        console.log(err);
+    }
+})();
+```
+
+
+
 Finally, you are ready to build and start your first WoT application! First have a look to your project folder, it should look like the following:
 
 ![choices](./imgs/projectfolder.png)
