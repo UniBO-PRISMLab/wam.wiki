@@ -39,7 +39,9 @@ This will open VScode in your project folder. We are going to split the applicat
 
 
 Create a file called thermostat.js (or thermostat.ts) inside the src folder and paste the following code:
-#### Using Javascript
+<details open>
+<summary><b>JavaScript</b></summary>
+
 ```js
 
 class Thermostat {
@@ -93,7 +95,12 @@ class Thermostat {
 
 module.exports = Thermostat
 ```
-#### Using Typescript
+</details>
+
+<details>
+<summary><b>TypeScript</b></summary>
+
+
 ```js
 import { ExposedThing } from "@node-wot/core";
 
@@ -144,12 +151,15 @@ export class Thermostat {
     }
 }
 ```
+</details>
 
 The code above will setup all the hooks for thing proprieties, action events. it is a convenient way to have all your Thing Application logic in one file. 
 
 Then create a file called td.js (or td.ts). We will write the skeleton of the thing description here. Copy and paste the following code:
 
-#### Using javascript
+<details open>
+<summary><b>JavaScript</b></summary>
+
 ```js
 module.exports = {
     title: "TemperatureController",
@@ -188,8 +198,11 @@ module.exports = {
     }
 }
 ```
+</details>
 
-#### Using Typescript
+<details>
+<summary><b>TypeScript</b></summary>
+
 ```js
 const TDbase = {
     title: "TemperatureController",
@@ -230,10 +243,12 @@ const TDbase = {
 
 export default TDbase;
 ```
+</details>
 
 Now we are going to write the main file, where the thing gets created and exposed to possible clients. You should have already a file called thing.js (or thing.ts) in your src folder; go there and copy the following code:
 
-#### Using javascript
+<details open>
+<summary><b>JavaScript</b></summary>
 
 ```js
 const Thermostat = require("./thermostat")
@@ -247,7 +262,11 @@ WoT.produce(TDbase)
     thing.expose()
 });
 ```
-#### Using Typescript
+</details>
+
+<details>
+<summary><b>TypeScript</b></summary>
+
 ```js
 import { Thermostat } from "./thermostat";
 import TDbase from "./td";
@@ -264,6 +283,8 @@ import TDbase from "./td";
     }
 })();
 ```
+
+</details>
 
 
 
